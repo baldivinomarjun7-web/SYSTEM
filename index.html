@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Student Management System</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+<div class="container">
+
+    <!-- AUTH SECTION -->
+    <section id="authSection">
+
+        <!-- LOGIN -->
+        <div id="loginBox" class="auth-box">
+            <h2>Login</h2>
+            <div class="input-group">
+                <input class="input-box" id="loginUsername" placeholder="Username">
+            </div>
+            <div class="input-group">
+                <input class="input-box" id="loginPassword" type="password" placeholder="Password">
+                <i class="fa-solid fa-eye toggle-password" onclick="togglePassword('loginPassword', this)"></i>
+            </div>
+            <button id="loginBtn">Login</button>
+            <p>Don't have an account? <span class="link-btn" onclick="showRegister()">Register</span></p>
+        </div>
+
+        <!-- REGISTER -->
+        <div id="registerBox" class="auth-box hidden">
+            <h2>Register</h2>
+            <div class="input-group">
+                <input class="input-box" id="regUsername" placeholder="Username">
+            </div>
+            <div class="input-group">
+                <input class="input-box" id="regPassword" type="password" placeholder="Password">
+                <i class="fa-solid fa-eye toggle-password" onclick="togglePassword('regPassword', this)"></i>
+            </div>
+            <div class="input-group">
+                <input class="input-box" id="regConfirmPassword" type="password" placeholder="Confirm Password">
+                <i class="fa-solid fa-eye toggle-password" onclick="togglePassword('regConfirmPassword', this)"></i>
+            </div>
+            <button id="registerBtn">Register</button>
+            <p>Already have an account? <span class="link-btn" onclick="showLogin()">Login</span></p>
+        </div>
+    </section>
+
+    <!-- MAIN MENU -->
+    <section id="mainMenu" class="hidden">
+        <div class="menu-buttons">
+            <button onclick="showSection('add')">Add Student</button>
+            <button onclick="showSection('view')">View Students</button>
+            <button onclick="showSection('search')">Search Student</button>
+            <button onclick="showSection('update')">Update Student</button>
+            <button onclick="showSection('delete')">Delete Student</button>
+            <button onclick="logout()">Logout</button>
+        </div>
+
+        <div class="tab-section">
+
+            <!-- ADD -->
+            <div id="add" class="tab-content hidden">
+                <h2>Add Student</h2>
+                <input class="input-box" id="studentId" placeholder="Student ID">
+                <input class="input-box" id="studentName" placeholder="Full Name">
+                <input class="input-box" id="studentCourse" placeholder="Course">
+                <input class="input-box" id="studentYear" type="number" placeholder="Year Level" min="1" max="4">
+                <input class="input-box" id="studentAge" type="number" placeholder="Age">
+                <button onclick="addStudent()">Save</button>
+            </div>
+
+            <!-- VIEW -->
+            <div id="view" class="tab-content hidden">
+                <h2>All Students</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Course</th>
+                            <th>Year</th>
+                            <th>Age</th>
+                        </tr>
+                    </thead>
+                    <tbody id="studentTable"></tbody>
+                </table>
+            </div>
+
+            <!-- SEARCH -->
+            <div id="search" class="tab-content hidden">
+                <h2>Search Student</h2>
+                <input class="input-box" id="searchInput" placeholder="Enter ID or Name">
+                <button onclick="searchStudent()">Search</button>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Course</th>
+                            <th>Year</th>
+                            <th>Age</th>
+                        </tr>
+                    </thead>
+                    <tbody id="searchResults"></tbody>
+                </table>
+            </div>
+
+            <!-- UPDATE -->
+            <div id="update" class="tab-content hidden">
+                <h2>Update Student</h2>
+                <input class="input-box" id="updateId" placeholder="Student ID">
+                <input class="input-box" id="updateCourse" placeholder="New Course">
+                <input class="input-box" id="updateYear" type="number" placeholder="New Year" min="1" max="4">
+                <input class="input-box" id="updateAge" type="number" placeholder="New Age">
+                <button onclick="updateStudent()">Update</button>
+            </div>
+
+            <!-- DELETE -->
+            <div id="delete" class="tab-content hidden">
+                <h2>Delete Student</h2>
+                <input class="input-box" id="deleteId" placeholder="Student ID">
+                <button onclick="deleteStudent()">Delete</button>
+            </div>
+
+        </div>
+    </section>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
